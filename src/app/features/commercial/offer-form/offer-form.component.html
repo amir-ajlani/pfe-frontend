@@ -1,0 +1,93 @@
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="card-title">
+          <i class="ft-zap"></i> New Offer
+        </h4>
+        <a class="heading-elements-toggle">
+          <i class="la la-ellipsis-v font-medium-3"></i>
+        </a>
+        <div class="heading-elements">
+
+        </div>
+      </div>
+
+      <div class="card-content collapse show">
+        <div class="card-body">
+<form [formGroup]="offreForm" class="row g-3">
+  <div class="modal-body">
+
+    <div class="row">
+      <div class="col-6">
+        <label for="inputAddress" class="form-label">Offer Name</label>
+        <input type="text" class="form-control" id="inputAddress" formControlName="offre" name="offre">
+        <div *ngIf="offreForm.get('offre')?.invalid && offreForm.get('offre')?.touched" class="text-danger">
+          <div *ngIf="offreForm.get('offre')?.errors!['required']">Le nom de l'offre est un champ obligatoire.</div>
+        </div>
+      </div>
+      <div class="col-6">
+        <label for="type">Offre type:</label>
+        <select class="form-control" id="type" formControlName="type">
+          <option value="FIBER">FIBER</option>
+          <option value="FIXE">FIXE</option>
+          <option value="BOX">BOX</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6">
+        <label for="inputPassword4" class="form-label">TmCode </label>
+        <input type="text" class="form-control" id="inputPassword4"  formControlName="tmcode" name="tmcode">
+        <div *ngIf="offreForm.get('tmcode')?.invalid && offreForm.get('tmcode')?.touched" class="text-danger">
+          <div *ngIf="offreForm.get('tmcode')?.errors!['required']">Le TmCode est un champ obligatoire.</div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <label for="inputEmail4" class="form-label">SnCode</label>
+        <input type="email" class="form-control" id="inputEmail4" formControlName="sncode" name="sncode">
+        <div *ngIf="offreForm.get('sncode')?.invalid && offreForm.get('sncode')?.touched" class="text-danger">
+          <div *ngIf="offreForm.get('sncode')?.errors!['required']">Le SnCode est un champ obligatoire.</div>
+        </div>
+      </div>
+
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <label for="inputCity" class="form-label">Prix</label>
+        <input type="text" class="form-control" id="inputCity" formControlName="prix" name="prix">
+        <div *ngIf="offreForm.get('prix')?.invalid && offreForm.get('prix')?.touched" class="text-danger">
+          <div *ngIf="offreForm.get('prix')?.errors!['required']">Le prix de l'offre est un champ obligatoire.</div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <label for="inputState" class="form-label">Speed</label>
+        <input type="text" class="form-control" id="inputState" formControlName="debit" name="debit">
+        <div *ngIf="offreForm.get('debit')?.invalid && offreForm.get('debit')?.touched" class="text-danger">
+          <div *ngIf="offreForm.get('debit')?.errors!['required']">Le débit est un champ obligatoire.</div>
+        </div>
+      </div>
+    </div>
+
+
+
+  </div>
+  <div class="modal-footer">
+
+    <button type="submit" (click)="addOffre()" class="btn btn-success" [disabled]="loading">
+      <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+      {{ loading ? 'Saving...' : 'Save' }}
+    </button>
+
+    <button type="button" class="btn btn-danger float-right">Cancel</button>
+
+
+  </div>
+</form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

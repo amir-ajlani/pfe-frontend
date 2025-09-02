@@ -1,0 +1,42 @@
+<div class="card">
+  <p-table [value]="partners" [paginator]="true" [rows]="3" [showCurrentPageReport]="true"
+           [tableStyle]="{ 'min-width': '60rem' }"
+
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width:25%">offreId </th>
+        <th style="width:25%">TMcode</th>
+        <th style="width:25%">offreName </th>
+        <th style="width:25%">offreOrder</th>
+        <th style="width:25%">offreType</th>
+        <th style="width:25%">actif</th>
+        <th style="width:25%">controleBlacklist</th>
+        <th style="width:25%">hasRepaidService</th>
+        <th style="width:25%">lastUpdate</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-offre>
+      <tr>
+        <td>{{ offre.offreId }}</td>
+        <td>{{ offre.offreTmcode }}</td>
+        <td>{{ offre.offreName }}</td>
+        <td>{{ offre.offreOrder }}</td>
+        <td>{{ offre.offreType }}</td>
+        <td>{{ offre.actif }}</td>
+        <td>{{ offre.controleBlacklist }}</td>
+        <td>{{ offre.hasRepaidService }}</td>
+        <td>{{ offre.lastUpdate }}</td>
+
+
+
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="paginatorleft">
+
+    </ng-template>
+    <ng-template pTemplate="paginatorright">
+
+    </ng-template>
+  </p-table>
+</div>

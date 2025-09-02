@@ -1,0 +1,107 @@
+<div class="app-content content">
+  <div class="content-wrapper">
+    <div class="content-wrapper-before"></div>
+    <div class="content-header row">
+      <div class="content-header-left col-md-12 col-12 mb-2 text-center">
+        <h3 class="content-header-title mb-0">Welcome to Amir 3-Tiers</h3>
+        <div class="row breadcrumbs-top">
+          <div class="breadcrumb-wrapper col-12">
+            <ol class="breadcrumb justify-content-center">
+              <li class="breadcrumb-item">
+                <i class="ft-home"></i>
+                Partner Portal
+              </li>
+              <li class="breadcrumb-item active">Login</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="content-body">
+      <section id="login-section">
+        <div class="row justify-content-center">
+          <div class="col-xl-4 col-lg-6 col-md-8 col-sm-10 col-12">
+            <div class="card">
+              <div class="card-header">
+                <div class="text-center">
+                  <img src="assets/theme-assets/images/logo/ooredoop.png" alt="Ooredoo" class="img-fluid mb-2" style="max-height: 60px;">
+                  <h4 class="card-title">Partner Login</h4>
+                  <h6 class="card-subtitle line-on-side text-muted text-center font-small-3 pt-2">
+                    <span>Please sign in to your account</span>
+                  </h6>
+                  <small class="text-muted">Test credentials: partner1 / password123</small>
+                </div>
+              </div>
+              <div class="card-content collapse show">
+                <div class="card-body">
+                  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+
+                    <!-- Error Alert -->
+                    <div *ngIf="error" class="alert alert-danger alert-dismissible mb-2" role="alert">
+                      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                      </button>
+                      <strong>Error!</strong> {{ error }}
+                    </div>
+
+                    <!-- Username Field -->
+                    <fieldset class="form-group position-relative has-icon-left">
+                      <input
+                        type="text"
+                        class="form-control"
+                        [class.is-invalid]="f['username'].invalid && f['username'].touched"
+                        id="username"
+                        placeholder="Username"
+                        formControlName="username"
+                        autocomplete="username">
+                      <div class="form-control-position">
+                        <i class="ft-user"></i>
+                      </div>
+                      <div *ngIf="f['username'].invalid && f['username'].touched" class="invalid-feedback">
+                        <div *ngIf="f['username'].errors?.['required']">Username is required</div>
+                      </div>
+                    </fieldset>
+
+                    <!-- Password Field -->
+                    <fieldset class="form-group position-relative has-icon-left">
+                      <input
+                        [type]="showPassword ? 'text' : 'password'"
+                        class="form-control"
+                        [class.is-invalid]="f['password'].invalid && f['password'].touched"
+                        id="password"
+                        placeholder="Password"
+                        formControlName="password"
+                        autocomplete="current-password">
+                      <div class="form-control-position">
+                        <i class="ft-lock"></i>
+                      </div>
+                      <div class="form-control-position password-toggle" (click)="togglePasswordVisibility()">
+                        <i [class]="showPassword ? 'ft-eye-off' : 'ft-eye'"></i>
+                      </div>
+                      <div *ngIf="f['password'].invalid && f['password'].touched" class="invalid-feedback">
+                        <div *ngIf="f['password'].errors?.['required']">Password is required</div>
+                      </div>
+                    </fieldset>
+
+                    <!-- Login Button -->
+                    <button
+                      type="submit"
+                      class="btn btn-outline-info btn-block"
+                      [disabled]="loading">
+                      <i *ngIf="loading" class="ft-loader spinner"></i>
+                      <span *ngIf="!loading">
+                        <i class="ft-unlock"></i> Login
+                      </span>
+                      <span *ngIf="loading">Logging in...</span>
+                    </button>
+
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

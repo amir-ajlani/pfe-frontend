@@ -1,0 +1,405 @@
+<div class="card border-success">
+  <div class="card-header bg-success text-white">
+    <h5 class="card-title mb-0">
+      <i class="ft-zap"></i> Create New Activation
+    </h5>
+  </div>
+  <div class="card-content">
+    <div class="card-body">
+
+      <!-- Error Alert -->
+      <div *ngIf="error" class="alert alert-danger alert-dismissible mb-3" role="alert">
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <strong>Error!</strong> {{ error }}
+      </div>
+
+      <!-- Customer Form -->
+      <div *ngIf="showCustomerForm" class="mb-4">
+        <app-customer-form
+          (submit)="onCustomerCreated($event)"
+          (cancel)="onCustomerFormCancel()">
+        </app-customer-form>
+      </div>
+
+      <!-- Activation Form -->
+      <form *ngIf="!showCustomerForm" [formGroup]="activationForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <!-- Activation Type Selection -->
+        <div class="row">
+          <div class="col-12">
+            <fieldset class="form-group">
+              <label for="activationType">
+                <i class="ft-layers"></i> Activation Type *
+              </label>
+              <div class="activation-type-selector">
+                <div class="row">
+                  <div *ngFor="let type of activationTypes; trackBy: trackByValue" class="col-md-4">
+                    <label class="activation-type-card" [class.selected]="selectedActivationType === type.value">
+                      <input
+                        type="radio"
+                        [value]="type.value"
+                        formControlName="activationType"
+                        (change)="onActivationTypeChange()"
+                        class="d-none">
+                      <div class="card-content">
+                        <i [class]="type.icon" class="activation-icon"></i>
+                        <h6>{{ type.label }}</h6>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+
+        <!-- Customer Selection -->
+        <div class="row">
+          <div class="col-md-8">
+            <fieldset class="form-group">
+              <label for="customerId">
+                <i class="ft-user"></i> Customer *
+              </label>
+              <select
+                class="form-control"
+                [class.is-invalid]="f['customerId'].invalid && f['customerId'].touched"
+                id="customerId"
+                formControlName="customerId">
+                <option value="">Select a customer</option>
+                <option *ngFor="let customer of customers; trackBy: trackByCustomerId" [value]="customer.id">
+                  {{ getCustomerDisplayName(customer) }} - {{ customer.msisdn }}
+                </option>
+              </select>
+              <div *ngIf="f['customerId'].invalid && f['customerId'].touched" class="invalid-feedback">
+                <div *ngIf="f['customerId'].errors?.['required']">Customer is required</div>
+              </div>
+              <small *ngIf="loadingCustomers" class="form-text text-muted">
+                <i class="ft-loader spinner"></i> Loading customers...
+              </small>
+            </fieldset>
+          </div>
+          <div class="col-md-4">
+            <fieldset class="form-group">
+              <label>&nbsp;</label>
+              <button
+                type="button"
+                class="btn btn-outline-info btn-block"
+                (click)="onAddCustomer()"
+                [disabled]="loading">
+                <i class="ft-user-plus"></i> Add New Customer
+              </button>
+            </fieldset>
+          </div>
+        </div>
+
+        <!-- Base Activation Fields -->
+        <div class="row">
+          <div class="col-md-6">
+            <fieldset class="form-group">
+              <label for="iccid">
+                <i class="ft-credit-card"></i> ICCID *
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                [class.is-invalid]="f['iccid'].invalid && f['iccid'].touched"
+                id="iccid"
+                placeholder="Enter ICCID"
+                formControlName="iccid"
+                maxlength="20">
+              <div *ngIf="f['iccid'].invalid && f['iccid'].touched" class="invalid-feedback">
+                <div *ngIf="f['iccid'].errors?.['required']">ICCID is required</div>
+                <div *ngIf="f['iccid'].errors?.['maxlength']">ICCID cannot exceed 20 characters</div>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="col-md-6">
+            <fieldset class="form-group">
+              <label for="phoneNumber">
+                <i class="ft-phone"></i> Phone Number *
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                [class.is-invalid]="f['phoneNumber'].invalid && f['phoneNumber'].touched"
+                id="phoneNumber"
+                placeholder="Enter 8-digit phone number"
+                formControlName="phoneNumber"
+                maxlength="8">
+              <div *ngIf="f['phoneNumber'].invalid && f['phoneNumber'].touched" class="invalid-feedback">
+                <div *ngIf="f['phoneNumber'].errors?.['required']">Phone number is required</div>
+                <div *ngIf="f['phoneNumber'].errors?.['pattern']">Phone number must be 8 digits</div>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+
+        <!-- Location Fields -->
+        <div class="row">
+          <div class="col-md-4">
+            <fieldset class="form-group">
+              <label for="governorate">
+                <i class="ft-map-pin"></i> Governorate *
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                [class.is-invalid]="f['governorate'].invalid && f['governorate'].touched"
+                id="governorate"
+                placeholder="Enter governorate"
+                formControlName="governorate"
+                maxlength="50">
+              <div *ngIf="f['governorate'].invalid && f['governorate'].touched" class="invalid-feedback">
+                <div *ngIf="f['governorate'].errors?.['required']">Governorate is required</div>
+                <div *ngIf="f['governorate'].errors?.['maxlength']">Governorate cannot exceed 50 characters</div>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="col-md-4">
+            <fieldset class="form-group">
+              <label for="city">
+                <i class="ft-map"></i> City *
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                [class.is-invalid]="f['city'].invalid && f['city'].touched"
+                id="city"
+                placeholder="Enter city"
+                formControlName="city"
+                maxlength="50">
+              <div *ngIf="f['city'].invalid && f['city'].touched" class="invalid-feedback">
+                <div *ngIf="f['city'].errors?.['required']">City is required</div>
+                <div *ngIf="f['city'].errors?.['maxlength']">City cannot exceed 50 characters</div>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="col-md-4">
+            <fieldset class="form-group">
+              <label for="delegation">
+                <i class="ft-navigation"></i> Delegation *
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                [class.is-invalid]="f['delegation'].invalid && f['delegation'].touched"
+                id="delegation"
+                placeholder="Enter delegation"
+                formControlName="delegation"
+                maxlength="50">
+              <div *ngIf="f['delegation'].invalid && f['delegation'].touched" class="invalid-feedback">
+                <div *ngIf="f['delegation'].errors?.['required']">Delegation is required</div>
+                <div *ngIf="f['delegation'].errors?.['maxlength']">Delegation cannot exceed 50 characters</div>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+
+        <div class="row">
+          <!-- TM Code -->
+          <div class="col-md-4">
+            <fieldset class="form-group">
+              <label for="tmCode">
+                <i class="ft-code"></i> TM Code *
+              </label>
+              <select
+                class="form-control"
+                [class.is-invalid]="f['tmCode'].invalid && f['tmCode'].touched"
+                id="tmCode"
+                formControlName="tmCode">
+                <option [value]="'155'">155</option>
+              </select>
+              <div *ngIf="f['tmCode'].invalid && f['tmCode'].touched" class="invalid-feedback">
+                <div *ngIf="f['tmCode'].errors?.['required']">TM code is required</div>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- SN Code -->
+          <div class="col-md-4">
+            <fieldset class="form-group">
+              <label for="snCode">
+                <i class="ft-hash"></i> SN Code *
+              </label>
+              <select
+                class="form-control"
+                [class.is-invalid]="f['snCode'].invalid && f['snCode'].touched"
+                id="snCode"
+                formControlName="snCode">
+                <option [value]="'444'">444</option>
+              </select>
+              <div *ngIf="f['snCode'].invalid && f['snCode'].touched" class="invalid-feedback">
+                <div *ngIf="f['snCode'].errors?.['required']">SN code is required</div>
+              </div>
+            </fieldset>
+          </div>
+
+
+          <div class="col-md-4">
+            <fieldset class="form-group">
+              <label for="kitCode">
+                <i class="ft-package"></i> Kit Code
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                id="kitCode"
+                placeholder="Enter kit code (optional)"
+                formControlName="kitCode"
+                maxlength="15">
+            </fieldset>
+          </div>
+        </div>
+
+        <!-- Box Activation Specific Fields -->
+        <div *ngIf="selectedActivationType === 'box'" class="activation-specific-section">
+          <h6 class="section-title">
+            <i class="ft-box"></i> Box Activation Details
+          </h6>
+          <div class="row">
+            <div class="col-md-4">
+              <fieldset class="form-group">
+                <label for="boxSerialNumber">
+                  <i class="ft-hash"></i> Box Serial Number *
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  [class.is-invalid]="f['boxSerialNumber'].invalid && f['boxSerialNumber'].touched"
+                  id="boxSerialNumber"
+                  placeholder="Enter box serial number"
+                  formControlName="boxSerialNumber"
+                  maxlength="20">
+                <div *ngIf="f['boxSerialNumber'].invalid && f['boxSerialNumber'].touched" class="invalid-feedback">
+                  <div *ngIf="f['boxSerialNumber'].errors?.['required']">Box serial number is required</div>
+                  <div *ngIf="f['boxSerialNumber'].errors?.['maxlength']">Box serial number cannot exceed 20 characters</div>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="col-md-4">
+              <fieldset class="form-group">
+                <label for="adslLogin">
+                  <i class="ft-user"></i> ADSL Login *
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  [class.is-invalid]="f['adslLogin'].invalid && f['adslLogin'].touched"
+                  id="adslLogin"
+                  placeholder="Enter ADSL login"
+                  formControlName="adslLogin"
+                  maxlength="50">
+                <div *ngIf="f['adslLogin'].invalid && f['adslLogin'].touched" class="invalid-feedback">
+                  <div *ngIf="f['adslLogin'].errors?.['required']">ADSL login is required</div>
+                  <div *ngIf="f['adslLogin'].errors?.['maxlength']">ADSL login cannot exceed 50 characters</div>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="col-md-4">
+              <fieldset class="form-group">
+                <label for="adslPassword">
+                  <i class="ft-lock"></i> ADSL Password *
+                </label>
+                <input
+                  type="password"
+                  class="form-control"
+                  [class.is-invalid]="f['adslPassword'].invalid && f['adslPassword'].touched"
+                  id="adslPassword"
+                  placeholder="Enter ADSL password"
+                  formControlName="adslPassword"
+                  maxlength="50">
+                <div *ngIf="f['adslPassword'].invalid && f['adslPassword'].touched" class="invalid-feedback">
+                  <div *ngIf="f['adslPassword'].errors?.['required']">ADSL password is required</div>
+                  <div *ngIf="f['adslPassword'].errors?.['maxlength']">ADSL password cannot exceed 50 characters</div>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fiber Activation Specific Fields -->
+        <div *ngIf="selectedActivationType === 'fiber'" class="activation-specific-section">
+          <h6 class="section-title">
+            <i class="ft-wifi"></i> Fiber Activation Details
+          </h6>
+          <div class="row">
+            <div class="col-md-6">
+              <fieldset class="form-group">
+                <label for="ontSerialNumber">
+                  <i class="ft-hash"></i> ONT Serial Number *
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  [class.is-invalid]="f['ontSerialNumber'].invalid && f['ontSerialNumber'].touched"
+                  id="ontSerialNumber"
+                  placeholder="Enter ONT serial number"
+                  formControlName="ontSerialNumber"
+                  maxlength="20">
+                <div *ngIf="f['ontSerialNumber'].invalid && f['ontSerialNumber'].touched" class="invalid-feedback">
+                  <div *ngIf="f['ontSerialNumber'].errors?.['required']">ONT serial number is required</div>
+                  <div *ngIf="f['ontSerialNumber'].errors?.['maxlength']">ONT serial number cannot exceed 20 characters</div>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fixe Activation Specific Fields -->
+        <div *ngIf="selectedActivationType === 'fixe'" class="activation-specific-section">
+          <h6 class="section-title">
+            <i class="ft-phone"></i> Fixe Activation Details
+          </h6>
+          <div class="row">
+            <div class="col-md-6">
+              <fieldset class="form-group">
+                <label for="fixeActivationType">
+                  <i class="ft-settings"></i> Installation Type *
+                </label>
+                <select
+                  class="form-control"
+                  id="fixeActivationType"
+                  formControlName="fixeActivationType">
+                  <option *ngFor="let type of fixeActivationTypes; trackBy: trackByValue" [value]="type.value">
+                    {{ type.label }}
+                  </option>
+                </select>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="row">
+          <div class="col-12">
+            <div class="form-actions text-right">
+              <button
+                type="button"
+                class="btn btn-outline-secondary mr-2"
+                (click)="onCancel()"
+                [disabled]="loading">
+                <i class="ft-x"></i> Cancel
+              </button>
+              <button
+                type="submit"
+                class="btn btn-success"
+                [disabled]="loading || activationForm.invalid">
+                <i *ngIf="loading" class="ft-loader spinner mr-1"></i>
+                <i *ngIf="!loading" class="ft-zap mr-1"></i>
+                Create Activation
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,224 @@
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="card-title">
+          <i class="ft-zap"></i> New Customer
+        </h4>
+        <a class="heading-elements-toggle">
+          <i class="la la-ellipsis-v font-medium-3"></i>
+        </a>
+        <div class="heading-elements">
+
+        </div>
+      </div>
+
+      <div class="card-content collapse show">
+        <div class="card-body">
+      <form [formGroup]="customerForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <!-- Customer Type Selection -->
+        <div class="row">
+          <div class="col-md-6">
+            <fieldset class="form-group">
+              <label for="customerType">
+                <i class="ft-users"></i> Customer Type *
+              </label>
+              <select
+                class="form-control"
+                [class.is-invalid]="f['customerType'].invalid && f['customerType'].touched"
+                id="customerType"
+                formControlName="customerType"
+                (change)="onCustomerTypeChange()">
+                <option *ngFor="let type of customerTypes" [value]="type.value">
+                  {{ type.label }}
+                </option>
+              </select>
+              <div *ngIf="f['customerType'].invalid && f['customerType'].touched" class="invalid-feedback">
+                <div *ngIf="f['customerType'].errors?.['required']">Customer type is required</div>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- MSISDN -->
+          <div class="col-md-6">
+            <fieldset class="form-group">
+              <label for="msisdn">
+                <i class="ft-phone"></i> Phone Number (MSISDN) *
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                [class.is-invalid]="f['msisdn'].invalid && f['msisdn'].touched"
+                id="msisdn"
+                placeholder="Enter 8-digit phone number"
+                formControlName="msisdn"
+                maxlength="8">
+              <div *ngIf="f['msisdn'].invalid && f['msisdn'].touched" class="invalid-feedback">
+                <div *ngIf="f['msisdn'].errors?.['required']">Phone number is required</div>
+                <div *ngIf="f['msisdn'].errors?.['pattern']">Phone number must be 8 digits</div>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+
+        <!-- Individual Customer Fields -->
+        <div *ngIf="selectedCustomerType === 'individual'">
+          <div class="row">
+            <div class="col-md-6">
+              <fieldset class="form-group">
+                <label for="firstName">
+                  <i class="ft-user"></i> First Name *
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  [class.is-invalid]="f['firstName'].invalid && f['firstName'].touched"
+                  id="firstName"
+                  placeholder="Enter first name"
+                  formControlName="firstName"
+                  maxlength="50">
+                <div *ngIf="f['firstName'].invalid && f['firstName'].touched" class="invalid-feedback">
+                  <div *ngIf="f['firstName'].errors?.['required']">First name is required</div>
+                  <div *ngIf="f['firstName'].errors?.['maxlength']">First name cannot exceed 50 characters</div>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="col-md-6">
+              <fieldset class="form-group">
+                <label for="lastName">
+                  <i class="ft-user"></i> Last Name *
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  [class.is-invalid]="f['lastName'].invalid && f['lastName'].touched"
+                  id="lastName"
+                  placeholder="Enter last name"
+                  formControlName="lastName"
+                  maxlength="50">
+                <div *ngIf="f['lastName'].invalid && f['lastName'].touched" class="invalid-feedback">
+                  <div *ngIf="f['lastName'].errors?.['required']">Last name is required</div>
+                  <div *ngIf="f['lastName'].errors?.['maxlength']">Last name cannot exceed 50 characters</div>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <fieldset class="form-group">
+                <label for="dateOfBirth">
+                  <i class="ft-calendar"></i> Date of Birth *
+                </label>
+                <input
+                  type="date"
+                  class="form-control"
+                  [class.is-invalid]="f['dateOfBirth'].invalid && f['dateOfBirth'].touched"
+                  id="dateOfBirth"
+                  formControlName="dateOfBirth">
+                <div *ngIf="f['dateOfBirth'].invalid && f['dateOfBirth'].touched" class="invalid-feedback">
+                  <div *ngIf="f['dateOfBirth'].errors?.['required']">Date of birth is required</div>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="col-md-6">
+              <fieldset class="form-group">
+                <label for="idNumber">
+                  <i class="ft-credit-card"></i> ID Number *
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  [class.is-invalid]="f['idNumber'].invalid && f['idNumber'].touched"
+                  id="idNumber"
+                  placeholder="Enter ID number"
+                  formControlName="idNumber"
+                  maxlength="20">
+                <div *ngIf="f['idNumber'].invalid && f['idNumber'].touched" class="invalid-feedback">
+                  <div *ngIf="f['idNumber'].errors?.['required']">ID number is required</div>
+                  <div *ngIf="f['idNumber'].errors?.['maxlength']">ID number cannot exceed 20 characters</div>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+
+        <!-- Business Customer Fields -->
+        <div *ngIf="selectedCustomerType === 'business'">
+          <div class="row">
+            <div class="col-md-6">
+              <fieldset class="form-group">
+                <label for="businessName">
+                  <i class="ft-briefcase"></i> Business Name *
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  [class.is-invalid]="f['businessName'].invalid && f['businessName'].touched"
+                  id="businessName"
+                  placeholder="Enter business name"
+                  formControlName="businessName"
+                  maxlength="100">
+                <div *ngIf="f['businessName'].invalid && f['businessName'].touched" class="invalid-feedback">
+                  <div *ngIf="f['businessName'].errors?.['required']">Business name is required</div>
+                  <div *ngIf="f['businessName'].errors?.['maxlength']">Business name cannot exceed 100 characters</div>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="col-md-6">
+              <fieldset class="form-group">
+                <label for="tradeRegisterNumber">
+                  <i class="ft-file-text"></i> Trade Register Number *
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  [class.is-invalid]="f['tradeRegisterNumber'].invalid && f['tradeRegisterNumber'].touched"
+                  id="tradeRegisterNumber"
+                  placeholder="Enter trade register number"
+                  formControlName="tradeRegisterNumber"
+                  maxlength="20">
+                <div *ngIf="f['tradeRegisterNumber'].invalid && f['tradeRegisterNumber'].touched" class="invalid-feedback">
+                  <div *ngIf="f['tradeRegisterNumber'].errors?.['required']">Trade register number is required</div>
+                  <div *ngIf="f['tradeRegisterNumber'].errors?.['maxlength']">Trade register number cannot exceed 20 characters</div>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="row">
+          <div class="col-12">
+            <div class="form-actions text-right">
+              <button
+                type="button"
+                class="btn btn-outline-secondary mr-2"
+                (click)="onCancel()"
+                [disabled]="loading">
+                <i class="ft-x"></i> Cancel
+              </button>
+              <button
+                type="submit"
+                class="btn btn-info"
+                [disabled]="loading || customerForm.invalid">
+                <i *ngIf="loading" class="ft-loader spinner mr-1"></i>
+                <i *ngIf="!loading && isEditMode" class="ft-save mr-1"></i>
+                <i *ngIf="!loading && !isEditMode" class="ft-user-plus mr-1"></i>
+                {{ getSubmitButtonText() }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

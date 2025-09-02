@@ -1,0 +1,115 @@
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="card-title">
+          <i class="ft-zap"></i> New Partner
+        </h4>
+        <a class="heading-elements-toggle">
+          <i class="la la-ellipsis-v font-medium-3"></i>
+        </a>
+        <div class="heading-elements">
+
+        </div>
+      </div>
+
+      <div class="card-content collapse show">
+        <div class="card-body">
+          <form [formGroup]="partnerForm" class="row g-3">
+            <div class="modal-body">
+
+              <div class="row">
+                <div class="col-6">
+                  <label for="inputAddress" class="form-label">Partner Name</label>
+                  <input type="text" class="form-control" id="inputAddress" formControlName="name" name="name">
+                  <div *ngIf="partnerForm.get('name')?.invalid && partnerForm.get('name')?.touched" class="text-danger">
+                    <div *ngIf="partnerForm.get('name')?.errors!['required']">The name is mandatory</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <label for="inputAddress" class="form-label">Phone</label>
+                  <input type="text" class="form-control" id="inputAddress" formControlName="phone" name="phone">
+                  <div *ngIf="partnerForm.get('phone')?.invalid && partnerForm.get('phone')?.touched" class="text-danger">
+                    <div *ngIf="partnerForm.get('phone')?.errors!['required']">The phone number is mandatory.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <label for="inputPassword4" class="form-label">Email </label>
+                  <input type="text" class="form-control" id="inputPassword4"  formControlName="email" name="email">
+                  <div *ngIf="partnerForm.get('email')?.invalid && partnerForm.get('email')?.touched" class="text-danger">
+                    <div *ngIf="partnerForm.get('email')?.errors!['required']">The mail adress is mandatory.</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label for="inputEmail4" class="form-label">Username</label>
+                  <input type="email" class="form-control" id="inputEmail4" formControlName="userUsername" name="userUsername">
+                  <div *ngIf="partnerForm.get('userUsername')?.invalid && partnerForm.get('userUsername')?.touched" class="text-danger">
+                    <div *ngIf="partnerForm.get('userUsername')?.errors!['required']">The username is mandatory.</div>
+                  </div>
+                </div>
+
+              </div>
+              <br>
+              <hr>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <label for="governorateCode" class="form-label">Governorate </label>
+                  <select class="form-control"
+                          id="governorateCode"
+                          formControlName="governorateCode"
+                          name="governorateCode">
+
+                    <option *ngFor="let gov of governorates" [value]="gov.code">
+                      {{ gov.name }}
+                    </option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="city" class="form-label">City</label>
+                  <input type="text" class="form-control" id="city" formControlName="city" name="city">
+                  <div *ngIf="partnerForm.get('city')?.invalid && partnerForm.get('city')?.touched" class="text-danger">
+                    <div *ngIf="partnerForm.get('city')?.errors!['required']">The city is mandatory.</div>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <label for="pointOfSaleName" class="form-label">POS Name</label>
+                  <input type="text" class="form-control" id="pointOfSaleName" formControlName="pointOfSaleName" name="pointOfSaleName">
+                  <div *ngIf="partnerForm.get('pointOfSaleName')?.invalid && partnerForm.get('pointOfSaleName')?.touched" class="text-danger">
+                    <div *ngIf="partnerForm.get('pointOfSaleName')?.errors!['required']">The POS Name is mandatory.</div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label for="address" class="form-label">Address</label>
+                  <input type="text" class="form-control" id="address" formControlName="address" name="address">
+                  <div *ngIf="partnerForm.get('address')?.invalid && partnerForm.get('address')?.touched" class="text-danger">
+                    <div *ngIf="partnerForm.get('address')?.errors!['required']">The address is mandatory.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+
+              <button type="submit" (click)="addPartner()" class="btn btn-success" [disabled]="loading">
+                <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+                {{ loading ? 'Saving...' : 'Save' }}
+              </button>
+
+              <button type="button" class="btn btn-danger float-right">Cancel</button>
+
+
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

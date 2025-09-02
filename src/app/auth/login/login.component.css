@@ -1,0 +1,136 @@
+/* Use theme's existing styles with minor customizations */
+
+.app-content {
+  min-height: 100vh;
+}
+
+.content-wrapper-before {
+  height: 120px;
+}
+
+.card {
+  box-shadow: 0 4px 24px 0 rgba(34, 41, 47, 0.1);
+  border-radius: 10px;
+  border: none;
+}
+
+.card-header {
+  background: transparent;
+  border-bottom: 1px solid rgba(34, 41, 47, 0.1);
+  padding: 2rem 1.5rem 1rem;
+}
+
+.card-body {
+  padding: 1rem 1.5rem 2rem;
+}
+
+.line-on-side {
+  position: relative;
+  text-align: center;
+  margin: 1.5rem 0;
+}
+
+.line-on-side:before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #e4e7ed;
+}
+
+.line-on-side span {
+  background: white;
+  padding: 0 1rem;
+  color: #6c757d;
+  font-size: 0.85rem;
+}
+
+.form-control-position.password-toggle {
+  right: 1rem;
+  left: auto;
+  cursor: pointer;
+  color: #6c757d;
+  transition: color 0.3s ease;
+  z-index: 4;
+}
+
+.form-control-position.password-toggle:hover {
+  color: #495057;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  margin-right: 0.5rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .card {
+    margin: 1rem;
+  }
+
+  .card-header {
+    padding: 1.5rem 1rem 0.5rem;
+  }
+
+  .card-body {
+    padding: 0.5rem 1rem 1.5rem;
+  }
+
+  .content-wrapper-before {
+    height: 80px;
+  }
+}
+
+/* Logo styling */
+.card img {
+  max-height: 60px;
+  width: auto;
+}
+
+/* Enhanced form styling to match theme */
+.form-control {
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+.btn-outline-info {
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-info:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.btn-outline-info:disabled {
+  opacity: 0.6;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Alert styling */
+.alert {
+  border-radius: 6px;
+  border: none;
+  font-size: 0.85rem;
+}
+
+.invalid-feedback {
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}

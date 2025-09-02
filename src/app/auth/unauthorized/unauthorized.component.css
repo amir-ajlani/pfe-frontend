@@ -1,0 +1,23 @@
+.app-content {
+  min-height: 100vh;
+}
+.content-wrapper-before {
+  height: 120px;
+}
+.card {
+  border-radius: 10px;
+  box-shadow: 0 4px 24px 0 rgba(34, 41, 47, 0.1);
+  border: none;
+}
+.btn {
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+@media (max-width: 768px) {
+  .content-wrapper-before {
+    height: 80px;
+  }
+}

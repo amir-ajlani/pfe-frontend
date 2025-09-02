@@ -1,0 +1,67 @@
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="card-title">
+          <i class="ft-list"></i> Offers List
+        </h4>
+        <a class="heading-elements-toggle">
+          <i class="la la-ellipsis-v font-medium-3"></i>
+        </a>
+        <div class="heading-elements">
+
+        </div>
+      </div>
+
+      <div class="card-content collapse show">
+        <div class="card-body">
+  <p-table
+    [value]="offers"
+    [paginator]="true"
+    [rows]="10"
+    [showCurrentPageReport]="true"
+    [tableStyle]="{ 'min-width': '60rem' }"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} offers"
+
+  >
+    <!-- ✅ Header -->
+    <ng-template pTemplate="header">
+      <tr>
+        <th>ID</th>
+        <th>Offer</th>
+        <th>Type</th>
+        <th>TM Code</th>
+        <th>SN Code</th>
+        <th>Price</th>
+        <th>Speed</th>
+      </tr>
+    </ng-template>
+
+    <!-- ✅ Body -->
+    <ng-template pTemplate="body" let-offer>
+      <tr>
+        <td>{{ offer.id }}</td>
+        <td>{{ offer.offre }}</td>
+        <td>{{ offer.offerType }}</td>
+        <td>{{ offer.tmCode }}</td>
+        <td>{{ offer.snCode }}</td>
+        <td>{{ offer.price | number:'1.3-3' }}</td>
+        <td>{{ offer.debit }}</td>
+      </tr>
+    </ng-template>
+
+    <!-- ✅ Paginator -->
+    <ng-template pTemplate="paginatorleft">
+      <p-button type="button" icon="pi pi-refresh" styleClass="p-button-text"></p-button>
+    </ng-template>
+
+    <ng-template pTemplate="paginatorright">
+      <p-button type="button" icon="pi pi-cloud-upload" styleClass="p-button-text"></p-button>
+    </ng-template>
+  </p-table>
+          /div>
+        </div>
+      </div>
+    </div>
+  </div>
+
